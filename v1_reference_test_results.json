@@ -1,0 +1,57 @@
+[
+  {
+    "test": "Authorized, privacy, evidence, audit",
+    "result": "PASS",
+    "detail": "HTTP 200; 8 persisted events; 78 ms"
+  },
+  {
+    "test": "Invalid client key",
+    "result": "PASS",
+    "detail": "HTTP 401; stopped before retrieval"
+  },
+  {
+    "test": "Patient consent block",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "Wrong doctor assignment",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "Withdrawn consent",
+    "result": "PASS",
+    "detail": "HTTP 403; stopped before retrieval"
+  },
+  {
+    "test": "No evidence",
+    "result": "PASS",
+    "detail": "HTTP 422; abstained"
+  },
+  {
+    "test": "Audit restricted",
+    "result": "PASS",
+    "detail": "HTTP 401"
+  },
+  {
+    "test": "Dehydration retrieval",
+    "result": "PASS",
+    "detail": "Correct source KB-FLUID-01"
+  },
+  {
+    "test": "Internal auth and validation rejection",
+    "result": "PASS",
+    "detail": "Worker HTTP 401; modified draft rejected"
+  },
+  {
+    "test": "Hospital dependency timeout (real process suspended)",
+    "result": "PASS",
+    "detail": "HTTP 503; no answer released"
+  },
+  {
+    "test": "Original hospital route without JWT",
+    "result": "PASS",
+    "detail": "HTTP 401"
+  }
+]

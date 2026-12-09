@@ -1,0 +1,7 @@
+{
+  "test": "Groq key missing, fail closed",
+  "result": "PASS",
+  "http_status": 503,
+  "status": "dependency_unavailable",
+  "response_released": false
+}

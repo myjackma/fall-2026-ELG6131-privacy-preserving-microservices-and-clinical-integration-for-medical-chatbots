@@ -1,0 +1,8 @@
+test_revision_pass (__main__.RetryTests.test_revision_pass) ... ok
+test_revision_rejected_no_third_attempt (__main__.RetryTests.test_revision_rejected_no_third_attempt) ... ok
+test_security_and_malformed_results_never_retry (__main__.RetryTests.test_security_and_malformed_results_never_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
