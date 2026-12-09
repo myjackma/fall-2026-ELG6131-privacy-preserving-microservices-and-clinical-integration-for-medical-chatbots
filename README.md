@@ -1,25 +1,22 @@
 # Group 7 / Project 12 — V4 Expanded MedlinePlus RAG
 
-Synthetic classroom demonstration, NOT a clinical product. This release retains the V3.2 authorization/consent chain, privacy filtering, Mock/Groq engines, technical/LLM validation, one bounded semantic revision, and PostgreSQL audit support. It adds a **local import of the official English MedlinePlus health-topic catalog**, topic/alias matching and safe educational intent routing. It is not a production EHR integration or a medical advice system.
+Synthetic classroom demonstration, NOT a clinical product. This release retains  authorization/consent chain, privacy filtering, Mock/Groq engines, technical/LLM validation, one bounded semantic revision, and PostgreSQL audit support. It adds a **local import of the official English MedlinePlus health-topic catalog**, topic/alias matching and safe educational intent routing.
 
 ## Windows / Docker Desktop / VS Code PowerShell
 
-1. In the old V3 directory: `docker compose down` (without `-v` to retain its audit volume).
-2. Open the new `Group7_Final_Demo_V4` directory in VS Code. Start Docker Desktop. Set your Groq key in that same PowerShell session:
+1. In the directory: `docker compose down` (without `-v` to retain its audit volume).
+2. Open the  directory in VS Code. Start Docker Desktop. Set your Groq key in that same PowerShell session:
 
 ```powershell
 $env:GROQ_API_KEY = Read-Host "Enter Groq API Key"
 ```
 
-Do not share the key, screenshots containing it, or Docker inspection/config output containing it. Revoke any exposed keys.
 
 3. Download and import official data (one-time; requires internet):
 
 ```powershell
 docker compose run --build --rm kb-import
 ```
-
-The tool downloads the latest compressed Health Topic XML linked by https://medlineplus.gov/xml.html, parses English topic summaries and synonyms, builds source-linked chunks and saves `data/medlineplus.json` on your computer. It prints actual imported topic/chunk counts. It checks that at least 500 English topic records were parsed before replacing the catalog; this is a sanity check, not a guarantee of completeness. The official corpus is **not bundled**, and download/parse against the actual current full corpus has not been verified in the build environment.
 
 If download fails: open https://medlineplus.gov/xml.html, download the newest **MedlinePlus Compressed Health Topic XML** (not the group XML), save it as `data/medlineplus.zip` under this project, then run:
 
@@ -41,8 +38,6 @@ Open http://127.0.0.1:8100/ and hard-refresh (Ctrl+F5). Confirm the **MedlinePlu
 ## Demonstration
 
 Choose Groq + General education. Type `skin cancer?`, `What are the symptoms of asthma?`, or `What causes skin cancer?`. The local catalog matches trusted titles/synonyms and picks up to four chunks. General educational questions are converted to one of five fixed intents (overview, symptoms, causes/risk factors, comparison, prevention) plus trusted topic titles. Raw user text never leaves the local workflow. Exact original teaching examples still use the curated 8-topic data for backward-compatible demos. Inspect `Cloud question` and `Retrieved evidence`. For questions where the source is incomplete, the model should state limitations; a reply may still be withheld by rules or LLM validation. No automatic mock fallback. General education does not contact the hospital. Clinical mode retains synthetic patient fixtures and only the allowlisted fever observation. The UI still uses `HTTP 422 insufficient_evidence` for unmatched topics, intentionally; personal diagnosis/treatment requests are not supported. English title/alias lexical matching is not a semantic search engine; misspellings, complex multi-part questions, and topics missing from the catalog may not match. It does not support arbitrary medical advice or free-form cloud prompts.
-
-To see the same V3 safety demonstrations, choose the original Authorized, Consent blocked, Wrong doctor, Invalid key, No evidence, Withdrawn consent buttons. For offline operation choose Mock, which returns source excerpts rather than LLM-generated prose. For clinical scenarios do not use real patient data. The default demo credentials are for local testing only, not production security. This is not clinically reviewed and has no compliance certification.
 
 ## Tests
 
